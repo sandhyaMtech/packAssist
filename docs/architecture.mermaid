@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph Client["React Operator Console (Module 8)"]
+        UI["Operations Console / Copilot / History"]
+    end
+
+    subgraph API["FastAPI Backend (Modules 0 and 7)"]
+        REST["/health, /chat, /chat/stream (SSE)"]
+        CHATSVC["ChatService + SessionStore"]
+    end
+
+    subgraph Agent["LangGraph Agent (Module 6)"]
+        GRAPH["StateGraph: agent to tools loop"]
+        LLM["Claude (tool-calling LLM)"]
+    end
+
+    subgraph MCP["MCP Servers (Modules 2, 4, 5)"]
+        MD["packassist-machine-data (reads + predict)"]
+        MT["packassist-maintenance (writes)"]
+    end
+
+    subgraph Services["Application Services"]
+        SVC["Machine / Maintenance / Knowledge / Prediction"]
+        REPO["Repositories (only SQL)"]
+    end
+
+    subgraph Data["Infrastructure"]
+        PG[("PostgreSQL")]
+        QD[("Qdrant")]
+        ML["RandomForest artifact"]
+        GW["LiveSensorGateway"]
+    end
+
+    UI -->|HTTP + SSE| REST --> CHATSVC --> GRAPH
+    GRAPH <--> LLM
+    GRAPH -->|in-process tools or stdio| MCP
+    MD --> SVC
+    MT --> SVC
+    SVC --> REPO --> PG
+    SVC -->|RAG embed + search| QD
+    SVC -->|inference| ML
+    SVC --> GW

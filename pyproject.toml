@@ -1,0 +1,40 @@
+[project]
+name = "packassist"
+version = "0.1.0"
+description = "PackAssist - Shop Floor Operator Copilot (enterprise agentic AI backend)"
+requires-python = ">=3.12"
+
+# ----------------------------------------------------------------------------
+# Tooling configuration only. Runtime dependencies are pinned in
+# requirements.txt (see explanation in README for why requirements.txt over
+# Poetry for this project).
+# ----------------------------------------------------------------------------
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: isort, B: bugbear, UP: pyupgrade,
+# ASYNC: async-specific lints, C4: comprehensions, SIM: simplify
+select = ["E", "W", "F", "I", "B", "UP", "ASYNC", "C4", "SIM"]
+ignore = ["E501"]  # line length handled by black
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

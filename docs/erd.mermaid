@@ -1,0 +1,51 @@
+erDiagram
+    MACHINES ||--o{ PRODUCTION_JOBS : "runs"
+    MACHINES ||--o{ MAINTENANCE_TICKETS : "raises"
+    MACHINES ||--o{ DOWNTIME_EVENTS : "experiences"
+    MACHINES }o..o{ OPERATORS : "staffed by (via production_line)"
+
+    MACHINES {
+        int machine_id PK
+        string machine_name
+        enum production_line
+        enum status
+        float operating_hours
+        float temperature
+        float vibration
+        int rpm
+        date last_service_date
+    }
+
+    OPERATORS {
+        int operator_id PK
+        string name
+        enum shift
+        enum assigned_line
+    }
+
+    PRODUCTION_JOBS {
+        int job_id PK
+        string product
+        int quantity
+        enum priority
+        int assigned_machine FK
+        date due_date
+        enum status
+    }
+
+    MAINTENANCE_TICKETS {
+        int ticket_id PK
+        int machine_id FK
+        string issue
+        enum severity
+        enum status
+        datetime created_at
+    }
+
+    DOWNTIME_EVENTS {
+        int event_id PK
+        int machine_id FK
+        string reason
+        datetime start_time
+        datetime end_time
+    }

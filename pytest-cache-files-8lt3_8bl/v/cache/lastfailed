@@ -1,0 +1,4 @@
+{
+  "tests/test_seed_data.py": true,
+  "tests/test_factory_schema.py": true
+}

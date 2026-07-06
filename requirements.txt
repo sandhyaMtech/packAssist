@@ -1,0 +1,55 @@
+# ---- Core web framework ----
+# fastapi >=0.118 required for starlette >=0.48 (MCP SDK compatibility).
+fastapi==0.139.0
+uvicorn[standard]==0.50.0
+
+# ---- Model Context Protocol (official Python SDK) ----
+# [cli] extra provides `mcp dev` (MCP Inspector) and `mcp run`.
+mcp[cli]==1.28.1
+
+# ---- Configuration & validation (Pydantic v2) ----
+# mcp 1.28 requires pydantic >=2.11.
+pydantic==2.13.4
+pydantic-settings==2.14.2
+
+# ---- Database (SQLAlchemy 2 + async Postgres + migrations) ----
+sqlalchemy[asyncio]==2.0.31
+asyncpg==0.29.0          # async driver used by the application
+# Sync driver required by Alembic migrations (env.py uses the sync DSN):
+psycopg2-binary==2.9.9
+alembic==1.13.2
+
+# ---- Vector database ----
+qdrant-client==1.10.1
+
+# ---- Logging ----
+structlog==24.2.0
+
+# ---- Testing ----
+pytest==8.2.2
+pytest-asyncio==0.23.7
+# httpx 0.27.2: mcp 1.28.1 requires >=0.27.1; Starlette's TestClient requires <0.28.
+httpx==0.27.2
+aiosqlite==0.20.0
+
+# ---- RAG: embeddings, splitting, retrieval ----
+# sentence-transformers pulls torch; used only by the ingest/query path, not the API.
+sentence-transformers>=3.0,<5.0
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+
+# ---- Predictive maintenance ML ----
+scikit-learn>=1.4,<2.0
+pandas>=2.0
+numpy>=1.26
+joblib>=1.3
+
+# ---- Agent orchestration (LangGraph) ----
+langgraph>=0.2
+# Production transport for MCP tools (optional at runtime; used by app.agent.mcp_client):
+langchain-mcp-adapters>=0.1
+# LLM providers (only one is needed at runtime; selected by AGENT_PROVIDER).
+# Groq is the default — its API has a free tier and supports tool calling.
+langchain-groq>=0.2
+# Alternative provider (set AGENT_PROVIDER=anthropic to use it):
+langchain-anthropic>=0.2

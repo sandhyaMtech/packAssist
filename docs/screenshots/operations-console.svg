@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Inter, Segoe UI, sans-serif">
+  <rect width="1200" height="760" rx="14" fill="#0b1120"/>
+  <!-- sidebar -->
+  <rect x="0" y="0" width="230" height="760" fill="#0f172a"/>
+  <rect x="20" y="24" width="34" height="34" rx="8" fill="#2563eb"/>
+  <text x="64" y="40" fill="#e2e8f0" font-size="15" font-weight="700">PackAssist</text>
+  <text x="64" y="56" fill="#64748b" font-size="11">Operator Copilot</text>
+  <rect x="16" y="92" width="198" height="38" rx="8" fill="#1d4ed8" fill-opacity="0.18"/>
+  <text x="34" y="116" fill="#60a5fa" font-size="13" font-weight="600">Operations Console</text>
+  <text x="34" y="158" fill="#94a3b8" font-size="13">Copilot</text>
+  <text x="34" y="196" fill="#94a3b8" font-size="13">History</text>
+  <!-- topbar -->
+  <rect x="230" y="0" width="970" height="64" fill="#0b1120"/>
+  <line x1="230" y1="64" x2="1200" y2="64" stroke="#1e293b"/>
+  <text x="256" y="34" fill="#e2e8f0" font-size="16" font-weight="600">Operations Console</text>
+  <text x="256" y="52" fill="#64748b" font-size="11">Live asset status, telemetry, risk &amp; maintenance</text>
+  <rect x="980" y="20" width="140" height="26" rx="13" fill="#0f172a" stroke="#1e293b"/>
+  <circle cx="998" cy="33" r="4" fill="#22c55e"/>
+  <text x="1010" y="37" fill="#cbd5e1" font-size="11">Systems nominal</text>
+  <circle cx="1150" cy="33" r="14" fill="#0f172a" stroke="#1e293b"/>
+  <!-- header + selector -->
+  <text x="256" y="108" fill="#e2e8f0" font-size="15" font-weight="600">Asset overview</text>
+  <rect x="880" y="92" width="130" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="898" y="114" fill="#94a3b8" font-size="11">Machine  5</text>
+  <rect x="1018" y="92" width="102" height="34" rx="8" fill="#2563eb"/>
+  <text x="1036" y="114" fill="#fff" font-size="12" font-weight="600">Load asset</text>
+  <!-- status card -->
+  <rect x="256" y="146" width="418" height="150" rx="12" fill="#111a2e" stroke="#1e293b"/>
+  <text x="278" y="176" fill="#64748b" font-size="10" font-weight="600">MACHINE #5</text>
+  <text x="278" y="198" fill="#e2e8f0" font-size="18" font-weight="700">Capper-05</text>
+  <rect x="566" y="164" width="86" height="24" rx="12" fill="#22c55e" fill-opacity="0.16"/>
+  <text x="582" y="180" fill="#4ade80" font-size="11" font-weight="600">Running</text>
+  <text x="278" y="240" fill="#64748b" font-size="11">Line</text>
+  <text x="278" y="258" fill="#e2e8f0" font-size="13" font-weight="600">Line-C</text>
+  <text x="430" y="240" fill="#64748b" font-size="11">Operating hrs</text>
+  <text x="430" y="258" fill="#e2e8f0" font-size="13" font-weight="600">8,204</text>
+  <!-- sensor card -->
+  <rect x="694" y="146" width="426" height="150" rx="12" fill="#111a2e" stroke="#1e293b"/>
+  <text x="716" y="176" fill="#cbd5e1" font-size="12" font-weight="600">Live sensor telemetry</text>
+  <rect x="716" y="190" width="126" height="60" rx="8" fill="#3f1d1d" stroke="#7f1d1d"/>
+  <text x="732" y="212" fill="#f87171" font-size="10">Temperature</text>
+  <text x="732" y="236" fill="#fecaca" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">84.9°C</text>
+  <rect x="850" y="190" width="126" height="60" rx="8" fill="#1a2438"/>
+  <text x="866" y="212" fill="#94a3b8" font-size="10">Vibration</text>
+  <text x="866" y="236" fill="#e2e8f0" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">5.88</text>
+  <rect x="984" y="190" width="120" height="60" rx="8" fill="#1a2438"/>
+  <text x="1000" y="212" fill="#94a3b8" font-size="10">RPM</text>
+  <text x="1000" y="236" fill="#e2e8f0" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">2,996</text>
+  <rect x="716" y="262" width="388" height="22" rx="6" fill="#3f1d1d" fill-opacity="0.5"/>
+  <text x="728" y="277" fill="#f87171" font-size="10">⚠ High temperature: 84.9°C &gt; 85.0°C threshold approaching</text>
+  <!-- risk panel -->
+  <rect x="256" y="312" width="864" height="180" rx="12" fill="#111a2e" stroke="#1e293b"/>
+  <text x="278" y="342" fill="#cbd5e1" font-size="13" font-weight="600">Predictive maintenance</text>
+  <rect x="1000" y="326" width="100" height="26" rx="13" fill="#7f1d1d" fill-opacity="0.4"/>
+  <text x="1016" y="343" fill="#fca5a5" font-size="11" font-weight="600">High risk</text>
+  <text x="278" y="380" fill="#64748b" font-size="11">Failure probability</text>
+  <text x="1024" y="384" fill="#e2e8f0" font-size="26" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="end">95.6%</text>
+  <rect x="278" y="392" width="822" height="10" rx="5" fill="#1e293b"/>
+  <rect x="278" y="392" width="786" height="10" rx="5" fill="#ef4444"/>
+  <text x="278" y="432" fill="#64748b" font-size="11">Top contributing factors</text>
+  <rect x="278" y="442" width="120" height="26" rx="6" fill="#1e293b"/><text x="292" y="459" fill="#cbd5e1" font-size="11">Vibration Wear</text>
+  <rect x="406" y="442" width="104" height="26" rx="6" fill="#1e293b"/><text x="420" y="459" fill="#cbd5e1" font-size="11">Temperature</text>
+  <rect x="518" y="442" width="92" height="26" rx="6" fill="#1e293b"/><text x="532" y="459" fill="#cbd5e1" font-size="11">Vibration</text>
+  <!-- tickets + lineage headers -->
+  <text x="256" y="536" fill="#e2e8f0" font-size="14" font-weight="600">Open work orders</text>
+  <rect x="256" y="552" width="418" height="70" rx="10" fill="#111a2e" stroke="#1e293b"/>
+  <rect x="256" y="552" width="4" height="70" fill="#ef4444"/>
+  <text x="278" y="578" fill="#94a3b8" font-size="10"># Ticket 31 · Machine 5</text>
+  <text x="278" y="598" fill="#e2e8f0" font-size="13" font-weight="600">Overheating: high predicted failure risk</text>
+  <text x="694" y="536" fill="#e2e8f0" font-size="14" font-weight="600">Data lineage</text>
+  <rect x="694" y="552" width="426" height="70" rx="10" fill="#111a2e" stroke="#1e293b"/>
+  <circle cx="716" cy="576" r="5" fill="#22c55e"/><text x="730" y="580" fill="#cbd5e1" font-size="11">predict_failure_risk · machine-data</text>
+  <circle cx="716" cy="600" r="5" fill="#22c55e"/><text x="730" y="604" fill="#cbd5e1" font-size="11">get_open_tickets · maintenance</text>
+  <!-- placeholder ribbon -->
+  <rect x="440" y="700" width="320" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+  <text x="600" y="720" fill="#94a3b8" font-size="12" text-anchor="middle">PLACEHOLDER — replace with a real screenshot</text>
+</svg>

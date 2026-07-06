@@ -1,0 +1,11 @@
+graph TD;
+	__start__([__start__]):::first
+	agent(agent<br/>LLM decides next step)
+	tools(tools<br/>execute tool calls)
+	__end__([__end__]):::last
+	__start__ --> agent;
+	agent -. no tool calls .-> __end__;
+	agent -. has tool calls .-> tools;
+	tools -- results appended --> agent;
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

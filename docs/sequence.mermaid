@@ -1,0 +1,50 @@
+sequenceDiagram
+    autonumber
+    actor Operator
+    participant UI as React Console
+    participant API as FastAPI /chat/stream
+    participant Graph as LangGraph Agent
+    participant LLM as Claude (LLM)
+    participant MCP as MCP Tool Layer
+    participant Svc as Services
+    participant PG as PostgreSQL
+    participant QD as Qdrant
+    participant ML as ML Model
+
+    Operator->>UI: Ask question
+    UI->>API: POST /chat/stream {message, session_id?}
+    API->>Graph: ainvoke(history + [Human])
+
+    note over Graph,ML: Loop 1 - PREDICT
+    Graph->>LLM: plan next step
+    LLM-->>Graph: tool_call predict_failure_risk(5)
+    Graph->>MCP: execute
+    MCP->>Svc: PredictionService.predict_failure_risk(5)
+    Svc->>PG: SELECT machine 5 sensors
+    Svc->>ML: predict_proba(features)
+    ML-->>Svc: p=0.95 -> HIGH
+    Svc-->>Graph: FailureRiskDTO
+
+    note over Graph,QD: Loop 2 - RETRIEVE (RAG)
+    Graph->>LLM: reconsider
+    LLM-->>Graph: tool_call search_manuals("overheating")
+    Graph->>MCP: execute
+    MCP->>Svc: KnowledgeService.search_manuals(...)
+    Svc->>QD: embed query + cosine search
+    QD-->>Svc: top-k chunks + scores
+    Svc-->>Graph: RetrievedChunk[]
+
+    note over Graph,PG: Loop 3 - ACT (write)
+    Graph->>LLM: reconsider
+    LLM-->>Graph: tool_call create_work_order(5, high)
+    Graph->>MCP: execute
+    MCP->>Svc: MaintenanceService.create_work_order(...)
+    Svc->>PG: BEGIN, validate, INSERT ticket, COMMIT
+    PG-->>Svc: ticket 31 (open)
+    Svc-->>Graph: TicketActionDTO
+
+    Graph->>LLM: reconsider (done)
+    LLM-->>Graph: final grounded answer
+    Graph-->>API: messages (answer + tool trace)
+    API-->>UI: SSE tool_call / tool_result / answer / done
+    UI-->>Operator: streamed answer + tool timeline

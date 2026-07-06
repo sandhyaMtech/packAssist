@@ -1,0 +1,2 @@
+# Trained model artifacts are generated here by `python -m app.ml.train`.
+# The .joblib file is git-ignored; regenerate it rather than committing binaries.
