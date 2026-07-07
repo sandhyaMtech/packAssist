@@ -60,6 +60,18 @@ class Settings(BaseSettings):
     qdrant_host: str = Field(default="localhost")
     qdrant_port: int = Field(default=6333, ge=1, le=65535)
     qdrant_api_key: str | None = Field(default=None)
+    # Deploy override: when set, RAG uses an EMBEDDED, on-disk Qdrant at this path
+    # instead of a server (self-contained single-container deployment).
+    qdrant_path: str | None = Field(default=None)
+
+    # ---- Deployment overrides ----
+    # Full async SQLAlchemy URL. When set (e.g. sqlite+aiosqlite:///./packassist.db)
+    # it takes precedence over the POSTGRES_* fields, so the app can run entirely
+    # self-contained with no external database.
+    database_url: str | None = Field(default=None)
+    # Directory of built frontend assets to serve from the API (same-origin). When
+    # present, the SPA is served at "/".
+    frontend_dist: str | None = Field(default=None)
 
     @computed_field  # type: ignore[prop-decorator]
     @property
@@ -69,8 +81,16 @@ class Settings(BaseSettings):
 
     @computed_field  # type: ignore[prop-decorator]
     @property
+    def is_sqlite(self) -> bool:
+        """True when running on SQLite (self-contained deploy mode)."""
+        return (self.database_url or "").startswith("sqlite")
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
     def postgres_dsn(self) -> str:
-        """Async SQLAlchemy DSN (asyncpg driver)."""
+        """Async SQLAlchemy DSN. Uses ``database_url`` when provided, else Postgres."""
+        if self.database_url:
+            return self.database_url
         return (
             f"postgresql+asyncpg://{self.postgres_user}:{self.postgres_password}"
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"

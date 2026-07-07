@@ -52,24 +52,33 @@ class Database:
         Cheap and non-blocking: no network I/O happens until first use. This is
         safe to call during application startup.
         """
-        self._engine = create_async_engine(
-            self._settings.postgres_dsn,
-            echo=False,
-            pool_pre_ping=True,  # transparently recycle stale connections
-            pool_size=10,
-            max_overflow=20,
-        )
+        if self._settings.is_sqlite:
+            # SQLite (self-contained deploy): no server-style connection pool.
+            self._engine = create_async_engine(self._settings.postgres_dsn, echo=False)
+        else:
+            self._engine = create_async_engine(
+                self._settings.postgres_dsn,
+                echo=False,
+                pool_pre_ping=True,  # transparently recycle stale connections
+                pool_size=10,
+                max_overflow=20,
+            )
         self._session_factory = async_sessionmaker(
             bind=self._engine,
             class_=AsyncSession,
             expire_on_commit=False,
             autoflush=False,
         )
-        self._qdrant = AsyncQdrantClient(
-            host=self._settings.qdrant_host,
-            port=self._settings.qdrant_port,
-            api_key=self._settings.qdrant_api_key or None,
-        )
+        if self._settings.qdrant_path:
+            # Embedded on-disk Qdrant is used directly by the RAG layer; there is
+            # no server client to hold here.
+            self._qdrant = None
+        else:
+            self._qdrant = AsyncQdrantClient(
+                host=self._settings.qdrant_host,
+                port=self._settings.qdrant_port,
+                api_key=self._settings.qdrant_api_key or None,
+            )
         logger.info(
             "database.connected",
             postgres_host=self._settings.postgres_host,
@@ -118,6 +127,9 @@ class Database:
 
     async def ping_qdrant(self) -> bool:
         """Return True if Qdrant responds to a collections listing."""
+        if self._settings.qdrant_path:
+            # Embedded on-disk Qdrant — no server to probe; assume available.
+            return True
         try:
             await self.qdrant.get_collections()
             return True

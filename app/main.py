@@ -8,7 +8,10 @@ isolated app instances. `app` is exposed at module level for uvicorn/Docker
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 
 from app import __version__
 from app.api.errors import register_exception_handlers
@@ -16,6 +19,23 @@ from app.api.router import api_router
 from app.config.settings import Settings, get_settings
 from app.core.lifespan import lifespan
 from app.core.logging import configure_logging
+
+
+def _mount_frontend(app: FastAPI, dist: str) -> None:
+    """Serve the built React SPA from the API origin (no CORS needed).
+
+    API routes are already registered, so this catch-all only handles GETs the
+    API didn't match: it returns the requested static file if it exists, else
+    ``index.html`` (client-side routing fallback).
+    """
+    index = os.path.join(dist, "index.html")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def spa(full_path: str) -> FileResponse:
+        candidate = os.path.join(dist, full_path)
+        if full_path and os.path.isfile(candidate):
+            return FileResponse(candidate)
+        return FileResponse(index)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -35,6 +55,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(api_router)
     register_exception_handlers(app)
+
+    # In self-contained deploys, serve the built frontend from the same origin.
+    if settings.frontend_dist and os.path.isdir(settings.frontend_dist):
+        _mount_frontend(app, settings.frontend_dist)
+
     return app
 
 

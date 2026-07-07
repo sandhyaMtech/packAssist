@@ -18,8 +18,14 @@ from app.rag.vector_store import QdrantVectorStore
 
 
 def build_qdrant_client() -> QdrantClient:
-    """Create a Qdrant client from the application settings."""
+    """Create a Qdrant client from the application settings.
+
+    When ``QDRANT_PATH`` is set, use an embedded on-disk Qdrant (self-contained
+    deploy) instead of connecting to a server.
+    """
     settings = get_settings()
+    if settings.qdrant_path:
+        return QdrantClient(path=settings.qdrant_path)
     return QdrantClient(
         host=settings.qdrant_host,
         port=settings.qdrant_port,
